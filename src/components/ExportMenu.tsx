@@ -3,13 +3,14 @@ import { useEffect, useId, useRef, useState } from 'react'
 import download from '../assets/icons/download.svg'
 import { Button } from './Button'
 
-const items = [
-  { label: 'Download CSV', hint: 'Spreadsheet of the current view' },
-  { label: 'Download PDF', hint: 'Printable summary of the current view' },
+export type ExportKind = 'csv' | 'pdf'
+
+const items: { kind: ExportKind; label: string; hint: string }[] = [
+  { kind: 'csv', label: 'Download CSV', hint: 'Spreadsheet of the current view' },
+  { kind: 'pdf', label: 'Download PDF', hint: 'Printable summary of the current view' },
 ]
 
-// ponytail: the items only close the menu. Nothing is generated until there is data to export.
-export function ExportMenu() {
+export function ExportMenu({ onSelect }: { onSelect: (kind: ExportKind) => void }) {
   const [open, setOpen] = useState(false)
   const root = useRef<HTMLDivElement>(null)
   const panelId = useId()
@@ -49,11 +50,12 @@ export function ExportMenu() {
           id={panelId}
           className="card absolute top-[calc(100%+var(--space-100))] right-0 z-10 flex w-[260px] flex-col gap-[var(--space-50)] p-[var(--space-200)]"
         >
-          {items.map(({ label, hint }) => (
+          {items.map(({ kind, label, hint }) => (
             <button
-              key={label}
+              key={kind}
               type="button"
               onClick={() => {
+                onSelect(kind)
                 setOpen(false)
                 root.current?.querySelector('button')?.focus()
               }}

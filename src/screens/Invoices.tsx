@@ -10,7 +10,7 @@ import search from '../assets/icons/search.svg'
 import { Banner } from '../components/Banner'
 import { Button } from '../components/Button'
 import { EmptyState } from '../components/EmptyState'
-import { ExportMenu } from '../components/ExportMenu'
+import { ExportMenu, type ExportKind } from '../components/ExportMenu'
 import { FilterChip } from '../components/FilterChip'
 import { InvoiceTable, InvoiceTableSkeleton, type Invoice } from '../components/InvoiceTable'
 import { KpiCard } from '../components/KpiCard'
@@ -18,6 +18,7 @@ import { PageHeader } from '../components/PageHeader'
 import { KpiSkeleton } from '../components/Skeleton'
 import { SelectField } from '../components/SelectField'
 import { TextField } from '../components/TextField'
+import { Toast } from '../components/Toast'
 
 const invoices: Invoice[] = [
   { number: 'INV-2026-1108', period: 'Nov 2026', issued: 'Nov 1, 2026', due: 'Nov 30, 2026', amount: 'CHF 18,420.00', vehicles: '1,248', status: 'due' },
@@ -46,15 +47,32 @@ const periodOptions = ['Last 12 months']
 // Amounts are matched without spaces and thousands separators, so "18114" finds "CHF 18,114.00".
 const squash = (text: string) => text.toLowerCase().replace(/[\s,']/g, '')
 
+const exportName = 'invoices-2026-11'
+
+type Result = { type: 'success' | 'error'; title: string; message: string }
+
+// Downloads the rows of the current view as a CSV file. Every field is quoted because amounts contain commas.
+function downloadCsv(rows: Invoice[]) {
+  const header = ['Invoice', 'Period', 'Issued', 'Due', 'Amount', 'Vehicles billed', 'Status']
+  const lines = [header, ...rows.map((r) => [r.number, r.period, r.issued, r.due, r.amount, r.vehicles, r.status])]
+  const csv = lines.map((line) => line.map((field) => `"${field.replace(/"/g, '""')}"`).join(',')).join('\n')
+  const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }))
+  const link = Object.assign(document.createElement('a'), { href: url, download: `${exportName}.csv` })
+  link.click()
+  URL.revokeObjectURL(url)
+}
+
 type View = 'list' | 'loading' | 'error' | 'empty' | 'filtered'
 
 // ponytail: every frame has its own hash route (#/invoices/loading, /error, /empty, /filtered)
 // so it can be compared with Figma. Nothing is fetched, and the Period field and
-// Previous / Next do nothing until there is a data source.
+// Previous / Next do nothing until there is a data source. Download CSV really saves the rows of the
+// current view. Download PDF has no generator, so it shows the "Export failed" toast.
 function InvoicesScreen({ view }: { view: View }) {
   const [query, setQuery] = useState(view === 'filtered' ? 'INV-2026-10' : '')
   const [status, setStatus] = useState(view === 'filtered' ? 'Overdue' : allStatuses)
   const [period, setPeriod] = useState(periodOptions[0])
+  const [result, setResult] = useState<Result | null>(null)
 
   const filtering = query.trim() !== '' || status !== allStatuses
   const matches = invoices.filter(
@@ -66,9 +84,18 @@ function InvoicesScreen({ view }: { view: View }) {
     ? `Showing ${matches.length} of ${matches.length} ${matches.length === 1 ? 'invoice' : 'invoices'} matching your filters`
     : 'Showing 1 to 7 of 10 invoices'
 
+  const exportRows = (kind: ExportKind) => {
+    if (kind === 'csv' && matches.length > 0) {
+      downloadCsv(matches)
+      setResult({ type: 'success', title: 'Export ready', message: `${exportName}.csv was downloaded.` })
+    } else {
+      setResult({ type: 'error', title: 'Export failed', message: 'We could not create the file. Try again.' })
+    }
+  }
+
   const header = (
     <PageHeader title="Invoices" subtitle="Review, pay and export your Trajexo invoices.">
-      {view !== 'empty' && <ExportMenu />}
+      {view !== 'empty' && <ExportMenu onSelect={exportRows} />}
     </PageHeader>
   )
 
@@ -81,7 +108,7 @@ function InvoicesScreen({ view }: { view: View }) {
           title="No invoices yet"
           description="Your first invoice is issued at the end of your first billing cycle. You can review your billing details in Settings."
         >
-          <Button variant="secondary" href="#/settings">
+          <Button variant="secondary" href="#/settings/billing">
             Go to billing settings
           </Button>
         </EmptyState>
@@ -134,6 +161,7 @@ function InvoicesScreen({ view }: { view: View }) {
   return (
     <>
       {header}
+      {result && <Toast {...result} onClose={() => setResult(null)} />}
 
       {failed && (
         <Banner

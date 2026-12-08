@@ -10,7 +10,7 @@ import {
 } from './screens/Invoices'
 import { InvoiceDeclined, InvoiceDetail, InvoicePaid, InvoicePay } from './screens/InvoiceDetail'
 import { Landing } from './screens/Landing'
-import { Settings } from './screens/Settings'
+import { Settings, SettingsBilling, SettingsBillingFromInvoice } from './screens/Settings'
 import { VehicleDetail, VehicleDetailV2 } from './screens/VehicleDetail'
 import { VehicleList } from './screens/VehicleList'
 
@@ -38,6 +38,8 @@ function route(hash: string): [Page, ComponentType, string?] {
   if (hash === '#/invoices/INV-2026-1012/pay') return ['Invoices', InvoicePay]
   if (hash === '#/invoices/INV-2026-1012/declined') return ['Invoices', InvoiceDeclined]
   if (hash === '#/invoices/INV-2026-1012/paid') return ['Invoices', InvoicePaid]
+  if (hash === '#/settings/billing') return ['Settings', SettingsBilling]
+  if (hash === '#/settings/billing/from-invoice') return ['Settings', SettingsBillingFromInvoice]
   if (hash === '#/settings') return ['Settings', Settings]
   return ['Dashboard', Dashboard]
 }

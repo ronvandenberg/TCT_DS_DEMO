@@ -1,5 +1,6 @@
-// Figma: "04 · Settings" (7:1109). Static data copied from the frame.
+// Figma: "04 · Settings" (7:1109) and "11 · Settings billing" (2085:1420). Static data copied from the frames.
 import { useState, type ReactNode } from 'react'
+import { Banner } from '../components/Banner'
 import { Button } from '../components/Button'
 import { PageHeader } from '../components/PageHeader'
 import { Tab } from '../components/Tab'
@@ -23,7 +24,25 @@ function Row({ children }: { children: ReactNode }) {
   return <div className="flex items-start gap-[var(--space-500)]">{children}</div>
 }
 
-// ponytail: only the Company tab is designed, and Save has nowhere to send to.
+// Frame 04 draws a divider under the tabs, frame 11 does not.
+function Tabs({ active }: { active: 'Company' | 'Billing' }) {
+  return (
+    <nav
+      aria-label="Settings sections"
+      className={`flex items-start gap-[var(--space-600)] ${
+        active === 'Company' ? 'border-b-[length:var(--border-width-100)] border-[var(--color-border-default)]' : ''
+      }`}
+    >
+      <Tab label="Company" active={active === 'Company'} href="#/settings" />
+      <Tab label="Users" />
+      <Tab label="Notifications" />
+      <Tab label="Billing" active={active === 'Billing'} href="#/settings/billing" />
+      <Tab label="Integrations" />
+    </nav>
+  )
+}
+
+// ponytail: only the Company and Billing tabs are designed, and Save has nowhere to send to.
 export function Settings() {
   const [phone, setPhone] = useState(framePhone)
   const phoneError =
@@ -33,16 +52,7 @@ export function Settings() {
     <>
       <PageHeader title="Settings" subtitle="Manage your company information and preferences." />
 
-      <nav
-        aria-label="Settings sections"
-        className="flex items-start gap-[var(--space-600)] border-b-[length:var(--border-width-100)] border-[var(--color-border-default)]"
-      >
-        <Tab label="Company" active />
-        <Tab label="Users" />
-        <Tab label="Notifications" />
-        <Tab label="Billing" />
-        <Tab label="Integrations" />
-      </nav>
+      <Tabs active="Company" />
 
       <form
         className="flex flex-col gap-[var(--space-600)]"
@@ -96,3 +106,55 @@ export function Settings() {
     </>
   )
 }
+
+// ponytail: the card fields are read-only samples, so a real card number can never be typed
+// (the audit decision). Save changes goes nowhere, and Cancel only clears the billing contact.
+// "Back to invoice" shows only when the page is opened from an invoice
+// (#/settings/billing/from-invoice), as in frame 11.
+function SettingsBillingScreen({ fromInvoice }: { fromInvoice: boolean }) {
+  return (
+    <>
+      <PageHeader title="Settings" subtitle="Manage your company information and preferences." />
+      <Tabs active="Billing" />
+
+      {fromInvoice && (
+        <Banner
+          type="info"
+          title="Update your payment method"
+          message="You came from invoice INV-2026-1012. Save a new card, then return to the invoice to try the payment again."
+          action={{ label: 'Back to invoice', href: '#/invoices/INV-2026-1012' }}
+        />
+      )}
+
+      <form className="flex flex-col gap-[var(--space-600)]" onSubmit={(event) => event.preventDefault()}>
+        <Section title="Payment method" description="This card is charged for your Trajexo invoices.">
+          <Row>
+            <TextField label="Name on card" defaultValue="Léa Moreau" />
+            <TextField label="Card number" defaultValue="•••• •••• •••• ••••" readOnly />
+          </Row>
+          <Row>
+            <TextField label="Expiry date" defaultValue="MM/YY" readOnly />
+            <TextField label="Security code" defaultValue="•••" readOnly />
+          </Row>
+        </Section>
+
+        <Section title="Billing contact" description="Invoices and receipts are sent to this address.">
+          <Row>
+            <TextField label="Billing email" type="email" defaultValue="factures@logistique-lemanique.ch" />
+            <TextField label="Purchase order reference" defaultValue="PO-2026-0412" />
+          </Row>
+        </Section>
+
+        <div className="flex gap-[var(--space-400)]">
+          <Button type="submit">Save changes</Button>
+          <Button variant="secondary" type="reset">
+            Cancel
+          </Button>
+        </div>
+      </form>
+    </>
+  )
+}
+
+export const SettingsBilling = () => <SettingsBillingScreen fromInvoice={false} />
+export const SettingsBillingFromInvoice = () => <SettingsBillingScreen fromInvoice />

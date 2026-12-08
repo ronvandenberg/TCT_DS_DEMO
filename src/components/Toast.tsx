@@ -1,3 +1,5 @@
+import { useEffect } from 'react'
+
 // Figma: "Toast" (2078:51), Type=Success / Type=Error. Fixed to the bottom right, 32px from the edges.
 const types = {
   success: {
@@ -10,9 +12,25 @@ const types = {
   },
 }
 
-// ponytail: stays until the page changes. Add a timeout and a close button when a real flow needs them.
-export function Toast({ type = 'success', title, message }: { type?: keyof typeof types; title: string; message: string }) {
+// ponytail: Figma shows no timing or close button. Without onClose the toast stays until the
+// page changes (payment received). With onClose it goes after 6 seconds (the export toasts).
+export function Toast({
+  type = 'success',
+  title,
+  message,
+  onClose,
+}: {
+  type?: keyof typeof types
+  title: string
+  message: string
+  onClose?: () => void
+}) {
   const { box, heading } = types[type]
+  useEffect(() => {
+    if (!onClose) return
+    const timer = setTimeout(onClose, 6000)
+    return () => clearTimeout(timer)
+  }, [onClose, title, message])
   return (
     <div
       role={type === 'error' ? 'alert' : 'status'}

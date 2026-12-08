@@ -67,13 +67,19 @@ Plain frames in Figma, inline markup in code. They are outside the count above, 
 | Next service card | Vehicle detail v2 | Could be a KPI Card variant |
 | Filter bar | Vehicle list | |
 | Pagination | Vehicle list | |
-| Tab bar | Settings | Only the single `Tab` exists |
+| Tab bar | Settings (Company, Billing) | Only the single `Tab` exists. Code: `Tab` now also renders as a link when it has a screen (Company, Billing). Frame 04 draws a divider under the bar and frame 11 does not. |
 | Image placeholder | Vehicle detail (03) | |
 | Skeleton blocks | Invoices (loading, load error) | Plain frames in Figma. Code: `Skeleton`, `KpiSkeleton` and `InvoiceTableSkeleton`. |
 | Empty state | Invoices (04) | Code: `EmptyState`. |
 | Export menu | Invoices (06) | Code: `ExportMenu`, which also holds the open and close behaviour. |
 | Invoice table | Invoices (01 to 06) | Figma reuses Table Row `3:214` with invoice labels. Code: `InvoiceTable`, next to `VehicleTable` with the same column widths. |
-| Select field | Invoices (Status, Period) | Figma draws a Text Field with a leading chevron. Code: `SelectField`, a native select on the `.picker` rules. |
+| Select field | Invoices (Status, Period), pay dialog (Payment method) | Figma draws a Text Field with a leading chevron. Code: `SelectField`, a native select on the `.picker` rules, with an Invalid state (red border and message) for the declined payment. |
+| Invoice summary card | Invoice detail (07, 10) | Card with a title and two rows of three Data Pairs. Code: inline in `InvoiceDetail`. |
+| Line items table | Invoice detail (07, 10) | Header, rows and a total row. Plain frames in Figma. Code: inline in `InvoiceDetail`. |
+| Amount card | Invoice detail (07, 10) | Label, large amount and a status line (overdue or paid). Code: inline. |
+| Payment method card | Invoice detail (07, 10) | Label, card name, detail and an optional ghost button. Code: inline. |
+| Pay invoice dialog | Pay (08, 09) | 520px dialog with header, summary box, two fields and footer. Frame 09 adds a Banner and the field error. Code: a native `<dialog>` in `InvoiceDetail`, like the Schedule maintenance one but narrower. |
+| Summary box | Pay invoice dialog | Two label and value rows on a subtle background. Code: inline. |
 
 The "Schedule maintenance" dialog (`118:1025`, `screens/ScheduleMaintenance.tsx`) adds four more, all plain frames in Figma: dialog (header and footer), close button, vehicle summary row, map card.
 
@@ -86,5 +92,5 @@ Banner and Toast are in the file named in `CLAUDE.md` (`vl3zaAcPNzn66L838PDZu3`)
 | Avatar2 `94:3813` (MD, SM) | Sizes the code `Avatar` does not have. Property is spelled "SIze". Could be merged into Avatar. |
 | "Frame 1" `94:3826` | A stack of four Avatar2. Needs a real name: the new screen is also called "Frame 1". |
 | `Icon/*` | SVG files in code, not React components, by design. |
-| Banner `2078:44` (Type Info, Danger) | Added 2026-12-08 for the Invoices screens: load error, payment declined and the Settings billing notice. Properties Title, Message and Show action. It holds a Secondary Button whose label is set per instance. Built as `Banner` (`src/components/Banner.tsx`), used for the load error. |
-| Toast `2078:51` (Type Success, Error) | Added 2026-12-08 for the export result and the payment received message. Properties Title and Message. Built as `Toast` (`src/components/Toast.tsx`), used for payment received. It stays until the page changes, since Figma shows no timing. The export toasts are not wired. |
+| Banner `2078:44` (Type Info, Danger) | Added 2026-12-08 for the Invoices screens: load error, payment declined and the Settings billing notice. Properties Title, Message and Show action. It holds a Secondary Button whose label is set per instance. Built as `Banner` (`src/components/Banner.tsx`), used for the load error, the payment declined message in the pay dialog and the Settings billing notice. |
+| Toast `2078:51` (Type Success, Error) | Added 2026-12-08 for the export result and the payment received message. Properties Title and Message. Built as `Toast` (`src/components/Toast.tsx`), used for payment received. Also used for the two export results (Export ready, Export failed) in the Invoices list. Figma shows no timing: the payment toast stays until the page changes and the export toasts go after 6 seconds. |

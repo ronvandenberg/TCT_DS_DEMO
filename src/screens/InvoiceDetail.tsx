@@ -138,7 +138,7 @@ function InvoiceDetailScreen({ paid: initiallyPaid = false, dialog: initialDialo
             </p>
             {!paid && (
               <div className="flex">
-                <Button variant="ghost" href="#/settings">
+                <Button variant="ghost" href="#/settings/billing/from-invoice">
                   Change in Settings
                 </Button>
               </div>
@@ -202,7 +202,7 @@ function InvoiceDetailScreen({ paid: initiallyPaid = false, dialog: initialDialo
 
           <div className="flex justify-end gap-[var(--space-300)]">
             {dialog === 'declined' ? (
-              <Button variant="secondary" href="#/settings">
+              <Button variant="secondary" href="#/settings/billing/from-invoice">
                 Update payment method
               </Button>
             ) : (
