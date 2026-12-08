@@ -4,27 +4,23 @@ import dotGreen from '../assets/icons/dot-green.svg'
 import dotRed from '../assets/icons/dot-red.svg'
 import dotSlate from '../assets/icons/dot-slate.svg'
 
+const success = 'bg-[var(--color-bg-success-subtle)] text-[color:var(--color-fg-success)]'
+const warning = 'bg-[var(--color-bg-warning-subtle)] text-[color:var(--color-fg-warning)]'
+const danger = 'bg-[var(--color-bg-danger-subtle)] text-[color:var(--color-fg-danger)]'
+
 const statuses = {
-  active: {
-    label: 'Active',
-    dot: dotGreen,
-    colors: 'bg-[var(--color-bg-success-subtle)] text-[color:var(--color-fg-success)]',
-  },
-  maintenance: {
-    label: 'Maintenance',
-    dot: dotAmber,
-    colors: 'bg-[var(--color-bg-warning-subtle)] text-[color:var(--color-fg-warning)]',
-  },
-  alert: {
-    label: 'Alert',
-    dot: dotRed,
-    colors: 'bg-[var(--color-bg-danger-subtle)] text-[color:var(--color-fg-danger)]',
-  },
+  active: { label: 'Active', dot: dotGreen, colors: success },
+  maintenance: { label: 'Maintenance', dot: dotAmber, colors: warning },
+  alert: { label: 'Alert', dot: dotRed, colors: danger },
   outOfService: {
     label: 'Out of service',
     dot: dotSlate,
     colors: 'bg-[var(--color-bg-muted)] text-[color:var(--color-fg-neutral)]',
   },
+  // Invoices: Figma reuses the Active, Maintenance and Alert variants and overwrites the label.
+  paid: { label: 'Paid', dot: dotGreen, colors: success },
+  due: { label: 'Due', dot: dotAmber, colors: warning },
+  overdue: { label: 'Overdue', dot: dotRed, colors: danger },
 }
 
 export type Status = keyof typeof statuses

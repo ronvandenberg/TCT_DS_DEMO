@@ -4,11 +4,11 @@ Goal: every React component also exists as a Figma component.
 
 Checked on 2026-12-08: `src/` against the Figma file `m0W9iWjyr2teWb2Vzp5WYA` (pages Components `2:2` and Screens `2:3`).
 
-**Today: of 21 React UI components, 18 are matched and 3 are missing.** The three missing ones belong to the landing page, which has no Figma frame; without it, 18 of 18 are matched. `App` and the screen components (including the "Schedule maintenance" dialog) are not counted: screens are frames in Figma.
+**Today: of 21 React UI components, 18 are matched and 3 are missing.** The three missing ones belong to the landing page, which has no Figma frame; without it, 18 of 18 are matched. `App` and the screen components (including the "Schedule maintenance" dialog) are not counted: screens are frames in Figma. Banner and Toast exist in Figma only and are not part of this count (section 4).
 
 ## Colour tokens
 
-This file is not the one named in `CLAUDE.md` (`uC0ACB4yhernJAawU82n00`).
+This file is not the one named in `CLAUDE.md` (`vl3zaAcPNzn66L838PDZu3`).
 
 - Every component on the Components page binds the semantic tokens, with no primitive left (rebound on 2026-12-08; component and screen renders unchanged).
 - The screens' own layers still bind primitives in places: screens 01 to 04 and "Frame 1" (the dialog has none).
@@ -69,13 +69,22 @@ Plain frames in Figma, inline markup in code. They are outside the count above, 
 | Pagination | Vehicle list | |
 | Tab bar | Settings | Only the single `Tab` exists |
 | Image placeholder | Vehicle detail (03) | |
+| Skeleton blocks | Invoices (loading, load error) | Plain frames in Figma. Code: `Skeleton`, `KpiSkeleton` and `InvoiceTableSkeleton`. |
+| Empty state | Invoices (04) | Code: `EmptyState`. |
+| Export menu | Invoices (06) | Code: `ExportMenu`, which also holds the open and close behaviour. |
+| Invoice table | Invoices (01 to 06) | Figma reuses Table Row `3:214` with invoice labels. Code: `InvoiceTable`, next to `VehicleTable` with the same column widths. |
+| Select field | Invoices (Status, Period) | Figma draws a Text Field with a leading chevron. Code: `SelectField`, a native select on the `.picker` rules. |
 
 The "Schedule maintenance" dialog (`118:1025`, `screens/ScheduleMaintenance.tsx`) adds four more, all plain frames in Figma: dialog (header and footer), close button, vehicle summary row, map card.
 
 ## 4. In Figma, not in code
+
+Banner and Toast are in the file named in `CLAUDE.md` (`vl3zaAcPNzn66L838PDZu3`), in the "App components" section of the Components page. They are not in the `m0W9iWjyr2teWb2Vzp5WYA` copy checked above.
 
 | Figma component | Note |
 | --- | --- |
 | Avatar2 `94:3813` (MD, SM) | Sizes the code `Avatar` does not have. Property is spelled "SIze". Could be merged into Avatar. |
 | "Frame 1" `94:3826` | A stack of four Avatar2. Needs a real name: the new screen is also called "Frame 1". |
 | `Icon/*` | SVG files in code, not React components, by design. |
+| Banner `2078:44` (Type Info, Danger) | Added 2026-12-08 for the Invoices screens: load error, payment declined and the Settings billing notice. Properties Title, Message and Show action. It holds a Secondary Button whose label is set per instance. Built as `Banner` (`src/components/Banner.tsx`), used for the load error. |
+| Toast `2078:51` (Type Success, Error) | Added 2026-12-08 for the export result and the payment received message. Properties Title and Message. Built as `Toast` (`src/components/Toast.tsx`), used for payment received. It stays until the page changes, since Figma shows no timing. The export toasts are not wired. |

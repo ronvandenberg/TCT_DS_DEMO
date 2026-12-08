@@ -90,6 +90,9 @@
     background: var(--color-bg-default);
     cursor: pointer;
   }
+  .picker[aria-invalid='true'] {
+    border-color: var(--color-border-danger);
+  }
   .picker:is(:focus-within, :open) {
     border: var(--border-width-200) solid var(--color-border-focus);
     outline: none;

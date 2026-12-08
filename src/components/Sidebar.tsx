@@ -3,6 +3,7 @@ import dashboardCurrent from '../assets/icons/nav-dashboard-current.svg'
 import dashboard from '../assets/icons/nav-dashboard.svg'
 import drivers from '../assets/icons/nav-drivers.svg'
 import fuel from '../assets/icons/nav-fuel.svg'
+import invoicesCurrent from '../assets/icons/nav-invoices-current.svg'
 import invoices from '../assets/icons/nav-invoices.svg'
 import maintenance from '../assets/icons/nav-maintenance.svg'
 import settingsCurrent from '../assets/icons/nav-settings-current.svg'
@@ -10,7 +11,7 @@ import settings from '../assets/icons/nav-settings.svg'
 import vehiclesCurrent from '../assets/icons/nav-vehicles-current.svg'
 import vehicles from '../assets/icons/nav-vehicles.svg'
 
-export type Page = 'Dashboard' | 'Vehicles' | 'Settings'
+export type Page = 'Dashboard' | 'Vehicles' | 'Invoices' | 'Settings'
 
 type Item = { label: string; icon: string; currentIcon?: string; href?: string }
 
@@ -22,7 +23,7 @@ const items: Item[] = [
   { label: 'Maintenance', icon: maintenance },
   { label: 'Drivers', icon: drivers },
   { label: 'Fuel', icon: fuel },
-  { label: 'Invoices', icon: invoices },
+  { label: 'Invoices', href: '#/invoices', icon: invoices, currentIcon: invoicesCurrent },
 ]
 
 const settingsItem: Item = {

@@ -1,6 +1,14 @@
 import { useEffect, useSyncExternalStore, type ComponentType } from 'react'
 import { Sidebar, type Page } from './components/Sidebar'
 import { Dashboard } from './screens/Dashboard'
+import {
+  Invoices,
+  InvoicesEmpty,
+  InvoicesError,
+  InvoicesFiltered,
+  InvoicesLoading,
+} from './screens/Invoices'
+import { InvoiceDeclined, InvoiceDetail, InvoicePaid, InvoicePay } from './screens/InvoiceDetail'
 import { Landing } from './screens/Landing'
 import { Settings } from './screens/Settings'
 import { VehicleDetail, VehicleDetailV2 } from './screens/VehicleDetail'
@@ -19,6 +27,17 @@ function route(hash: string): [Page, ComponentType, string?] {
   // Only GE-482-KT has a detail frame, and only its name links here.
   if (hash === '#/vehicles/GE-482-KT') return ['Vehicles', VehicleDetail]
   if (hash === '#/vehicles/GE-482-KT/v2') return ['Vehicles', VehicleDetailV2, 'self-stretch bg-[var(--color-bg-subtle)]']
+  if (hash === '#/invoices') return ['Invoices', Invoices]
+  // The other Figma frames of the list (loading, load error, empty, filtered).
+  if (hash === '#/invoices/loading') return ['Invoices', InvoicesLoading]
+  if (hash === '#/invoices/error') return ['Invoices', InvoicesError]
+  if (hash === '#/invoices/empty') return ['Invoices', InvoicesEmpty]
+  if (hash === '#/invoices/filtered') return ['Invoices', InvoicesFiltered]
+  // Only INV-2026-1012 has detail frames: overdue (07), pay dialog (08), declined (09), paid (10).
+  if (hash === '#/invoices/INV-2026-1012') return ['Invoices', InvoiceDetail]
+  if (hash === '#/invoices/INV-2026-1012/pay') return ['Invoices', InvoicePay]
+  if (hash === '#/invoices/INV-2026-1012/declined') return ['Invoices', InvoiceDeclined]
+  if (hash === '#/invoices/INV-2026-1012/paid') return ['Invoices', InvoicePaid]
   if (hash === '#/settings') return ['Settings', Settings]
   return ['Dashboard', Dashboard]
 }
